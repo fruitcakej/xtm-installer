@@ -5,8 +5,8 @@
 set -euo pipefail # stop on error, on unset variables, and on failures inside pipes
 
 ENV_FILE=".env"
-XTM_REF="main"
-BASE_URL="https://raw.githubusercontent.com/FiligranHQ/xtm-docker/${XTM_REF}"
+FILE="main.tar.gz"
+DOWNLOAD="https://github.com/FiligranHQ/xtm-docker/archive/refs/heads/${FILE}"
 
 print_banner() {
   cat >&2 <<'EOF'
@@ -80,16 +80,14 @@ EOF
   fi
 }
 
-# Auto pull relevant files from Github repo
+# Auto pull relevant file & extract from Github repo
 download_files() {
-  for file in docker-compose.yml .env.sample rabbitmq.conf; do
-    if ! curl -fsSL "$BASE_URL"/"$file" -o "$file"; then  # o writes to file
-      printf '\033[31m  Failed to download file %s \033[0m\n' "$file" >&2
-      exit 1
-    else
-      printf '\033[32m  Downloaded file %s OK! \033[0m\n' "$file" >&2
-    fi
-  done
+  if ! curl -fsSL "$DOWNLOAD" | tar -xz --strip-components=1; then
+    printf '\033[31m  Failed to download file %s \033[0m\n' "$FILE" >&2
+    exit 1
+  else
+    printf '\033[32m  Downloaded and extracted file %s OK! \033[0m\n' "$FILE" >&2
+  fi
 }
 
 # Portable: uuidgen exists on macOS and most Linux distros.
