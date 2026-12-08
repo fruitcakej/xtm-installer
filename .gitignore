@@ -1,0 +1,8 @@
+# Written by install.sh at run time (secrets)
+.env
+# Downloaded fresh from FiligranHQ/xtm-docker on each run
+.env.sample
+docker-compose.yml
+rabbitmq.conf
+# The user's own connectors, never overwritten by the installer
+docker-compose.override.yml
