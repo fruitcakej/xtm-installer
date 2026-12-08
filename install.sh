@@ -8,6 +8,23 @@ ENV_FILE=".env"
 XTM_REF="main"
 BASE_URL="https://raw.githubusercontent.com/FiligranHQ/xtm-docker/${XTM_REF}"
 
+print_banner() {
+  cat >&2 <<'EOF'
+
+  +------------------------------------------------+
+  |   __  __ _____ __  __                          |
+  |   \ \/ /|_   _|  \/  |    .--------.           |
+  |    \  /   | | | |\/| |    |[] [] []|  ~~ >>>   |
+  |    /  \   | | | |  | |    |[] [] []|  ~~ >>>   |
+  |   /_/\_\  |_| |_|  |_|    '--------'           |
+  |                                                |
+  |   >> i n s t a l l e r  //  docker compose <<  |
+  |   OpenCTI * OpenAEV * OpenCRQ * XTM One        |
+  +------------------------------------------------+
+
+EOF
+}
+
 detect_os() {
   case "$(uname -s)" in
   Linux)
@@ -247,6 +264,7 @@ OS="$(detect_os)"
 echo >&2
 echo "Detected OS: $OS" >&2
 
+print_banner
 check_prereqs
 check_orphan_volumes
 download_files
