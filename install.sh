@@ -65,13 +65,21 @@ check_prereqs() {
 check_orphan_volumes() {
   if  [ ! -f "$ENV_FILE" ]  && docker volume ls --format '{{.Name}}' | grep -q '^xtm_'; then
     cat >&2 <<'EOF'
-      The .env file is missing but docker volumes currently exist 
+      The .env file is missing but docker volumes currently exist
       You have 2 options
 
-      Restore your .env from a backup, OR
-      Start over: stop the stack, then delete the volumes (this deletes ALL data).
+      Option 1: Restore your .env from a backup, OR
+      Option 2: Start over. Warning: this deletes ALL data
+
+      removes containers command
+      docker rm -f $(docker ps -aq --filter label=com.docker.compose.project=xtm)
+
+      removes networks command
+      docker network rm $(docker network ls -q --filter label=com.docker.compose.project=xtm)
 
       to list volume use : docker volume ls -q | grep '^xtm_'
+      docker volume rm $(docker volume ls -q | grep '^xtm_')
+
       to remove use : docker volume rm $(docker volume ls -q | grep '^xtm_')
       
 EOF
