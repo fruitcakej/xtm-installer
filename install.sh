@@ -214,7 +214,7 @@ start_stack() {
   local service
   for service in opencti openaev opencrq xtm-one; do
     if ! wait_for_app "$service"; then #Verify stacks responding
-      printf '\033[33m  App %s, has failed to start. Script will continue on \033[0m\n' "$service" >&2
+      printf '\033[33m  App %s did not become healthy in time. Script will continue on \033[0m\n' "$service" >&2
     fi
   done
 }
