@@ -140,11 +140,9 @@ ask_admin_password() {
 # We don't want to overwrite a VAR on updates
 ensure_env() {
   local file="$1" key="$2" value="$3"
-  if grep -q "^${key}=" "$file" 2>/dev/null; then
-    echo "  keeping existing VAR   ${key}" >&2
-  else
-    echo "${key}=${value}" >>"$file"
-    echo "  setting VAR    ${key}" >&2
+  if ! grep -q "^${key}=" "$file" 2>/dev/null; then
+    printf '%s=%s\n' "$key" "$value" >>"$file"
+    printf '  setting VAR %s\n' "$key" >&2
   fi
 }
 
@@ -155,7 +153,7 @@ copy_sample_defaults() {
     fi
     local value="${line#*=}"  # cut from the start leaving the value, A comment was still attached on a VAR like  ' #Optionnal but recommended'
     value="${value%% #*}"  # cut from the first space to the end (drops inline comments)
-    ensure_env "$ENV_FILE" "${line%%=*}" "$value"
+    ensure_env "$ENV_FILE" "${line%%=*}" "$value" # call ensure_env with the 3 args
   done < .env.sample
 }
 
