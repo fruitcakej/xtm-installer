@@ -167,7 +167,7 @@ report_placeholders() {
     fi
     local key="${line%%=*}"
     case "$key" in
-    SMTP_*|IMAP_*|OPENSEARCH_ADMIN_PASSWORD)  # skip over these values
+    SMTP_*|IMAP_*|XTM_ONE_OPENSANDBOX_NETWORK_ALLOW)  # skip over these values
       continue
     ;;
     esac
@@ -275,25 +275,32 @@ ADMIN_PW="$(ask_admin_password)"
 # Generate and check default VARS
 ensure_env "$ENV_FILE" OPENCTI_ADMIN_TOKEN "$(gen_uuid)"
 ensure_env "$ENV_FILE" OPENAEV_ADMIN_TOKEN "$(gen_uuid)"
+ensure_env "$ENV_FILE" OPENCRQ_ADMIN_TOKEN "$(gen_uuid)"
+
 ensure_env "$ENV_FILE" OPENCTI_ENCRYPTION_KEY "$(gen_b64_key)"
+
 ensure_env "$ENV_FILE" OPENCTI_ADMIN_PASSWORD "$ADMIN_PW"
 ensure_env "$ENV_FILE" OPENAEV_ADMIN_PASSWORD "$ADMIN_PW"
 ensure_env "$ENV_FILE" XTM_ONE_ADMIN_PASSWORD "$ADMIN_PW"
+
 ensure_env "$ENV_FILE" POSTGRES_PASSWORD "$(gen_password)"
-ensure_env "$ENV_FILE" MINIO_ROOT_PASSWORD "$(gen_password)"
 ensure_env "$ENV_FILE" RABBITMQ_DEFAULT_PASS "$(gen_password)"
 ensure_env "$ENV_FILE" XTM_ONE_POSTGRES_PASSWORD "$(gen_password)"
-ensure_env "$ENV_FILE" OPENSEARCH_ADMIN_PASSWORD "$(gen_password)"  # to check if generated pass is strong enough for OS
+ensure_env "$ENV_FILE" OPENCRQ_POSTGRES_PASSWORD "$(gen_password)"
+ensure_env "$ENV_FILE" OPENAEV_POSTGRES_PASSWORD "$(gen_password)"
+
+ensure_env "$ENV_FILE" S3_ACCESS_KEY "$(gen_hex)"
+ensure_env "$ENV_FILE" S3_SECRET_KEY "$(gen_hex)"
+ensure_env "$ENV_FILE" OPENSANDBOX_API_KEY "$(gen_hex)"
 ensure_env "$ENV_FILE" PLATFORM_REGISTRATION_TOKEN "$(gen_hex)"
 ensure_env "$ENV_FILE" XTM_ONE_SECRET_KEY "$(gen_hex)"
 ensure_env "$ENV_FILE" OPENAEV_ADMIN_ENCRYPTION_KEY "$(gen_hex)"
 ensure_env "$ENV_FILE" OPENAEV_ADMIN_ENCRYPTION_SALT "$(gen_hex)"
 ensure_env "$ENV_FILE" OPENAEV_HEALTHCHECK_KEY "$(gen_hex)"
 ensure_env "$ENV_FILE" OPENCTI_HEALTHCHECK_ACCESS_KEY "$(gen_hex)"
+
 ensure_env "$ENV_FILE" RABBITMQ_DEFAULT_USER "rabbituser"
 ensure_env "$ENV_FILE" POSTGRES_USER "postgresuser"
-ensure_env "$ENV_FILE" OPENCRQ_ADMIN_TOKEN "$(gen_uuid)"
-ensure_env "$ENV_FILE" OPENCRQ_POSTGRES_PASSWORD "$(gen_password)"
 
 copy_sample_defaults
 report_placeholders
