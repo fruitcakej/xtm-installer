@@ -190,13 +190,9 @@ wait_for_app() {
         printf '\033[32m  Service %s now started & healthy \033[0m\n' "$service" >&2
         return 0
       ;;
-      unhealthy)
-        printf '\033[31m  Failed to bring up %s \033[0m\n' "$service" >&2
-        exit 1
-      ;;
       "")
         printf '\033[31m  Service %s not running \033[0m\n' "$service" >&2
-        exit 1
+        return 1
       ;;
       *)
         printf '\033[33m  Still starting, lets have a little patience! \033[0m\n' >&2
@@ -206,19 +202,21 @@ wait_for_app() {
     sleep 5
   done
   printf '\033[31m  Timeout reached on service %s \033[0m\n' "$service" >&2
-  exit 1
+  return 1
 }
 
 start_stack() {
-  echo -e "Starting the stack, first run pulls images, this can take a while\n" >&2
-    if ! docker compose up -d; then
-      printf '\033[31m  Failed to bring up the stack  \033[0m\n' >&2
-       exit 1
+  printf 'Starting the stack, first run pulls images, this can take a while\n' >&2
+  if ! docker compose up -d; then
+    printf '\033[31m  Failed to bring up the stack  \033[0m\n' >&2
+    exit 1
+  fi
+  local service
+  for service in opencti openaev opencrq xtm-one; do
+    if ! wait_for_app "$service"; then #Verify stacks responding
+      printf '\033[33m  App %s, has failed to start. Script will continue on \033[0m\n' "$service" >&2
     fi
-    wait_for_app opencti #Verify stacks
-    wait_for_app openaev
-    wait_for_app opencrq
-    wait_for_app xtm-one
+  done
 }
 
 read_ports() {
