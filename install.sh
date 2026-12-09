@@ -71,17 +71,15 @@ check_orphan_volumes() {
       Option 1: Restore your .env from a backup, OR
       Option 2: Start over. Warning: this deletes ALL data
 
-      removes containers command
+      1.removes containers command
       docker rm -f $(docker ps -aq --filter label=com.docker.compose.project=xtm)
 
-      removes networks command
+      2.removes networks command
       docker network rm $(docker network ls -q --filter label=com.docker.compose.project=xtm)
 
-      to list volume use : docker volume ls -q | grep '^xtm_'
-      docker volume rm $(docker volume ls -q | grep '^xtm_')
+      3.to list volume use : docker volume ls -q | grep '^xtm_'
 
-      to remove use : docker volume rm $(docker volume ls -q | grep '^xtm_')
-      
+      4.to remove use : docker volume rm $(docker volume ls -q | grep '^xtm_')
 EOF
     printf '\033[31m      The remove command above will delete ALL data\033[0m\n' >&2
     exit 1
